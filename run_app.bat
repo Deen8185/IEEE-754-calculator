@@ -1,0 +1,3 @@
+@echo off
+echo Launching IEEE 754 Calculator...
+start "" "C:\Program Files\Java\jdk-21\bin\javaw.exe" -cp classes ui.CalculatorFrame
