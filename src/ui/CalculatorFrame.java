@@ -7,6 +7,12 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 
+/**
+ * Simple Calculator Frame
+ * - Uses a StringBuilder 'buffer' to store current input/result
+ * - Maintains a cursor position 'cursorPos' used for arrow navigation and insertion
+ * This is kept intentionally simple so learners can follow the logic.
+ */
 public class CalculatorFrame extends JFrame {
 
     private DisplayPanel display;
@@ -98,6 +104,7 @@ public class CalculatorFrame extends JFrame {
         display.setStatus("Toggled sign");
     }
 
+    // Insert input at the cursor position (so arrows can move and insert in the middle)
     private void handleInput(String cmd) {
         if (buffer.toString().equals("0") && !cmd.equals(".")) {
             buffer.setLength(0);
@@ -108,6 +115,7 @@ public class CalculatorFrame extends JFrame {
         updateDisplay();
     }
 
+    // A very simple caret: we draw a '|' character at the cursor position so the user sees where input will go.
     private void updateDisplay() {
         String s = buffer.toString();
         String shown;
